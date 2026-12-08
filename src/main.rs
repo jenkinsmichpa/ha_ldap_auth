@@ -64,7 +64,9 @@ fn is_valid_ldap_url(url_str: &str) -> bool {
 }
 
 fn is_valid_ldap_dn(dn_str: &str) -> bool {
-    dn_from_str(dn_str).all(|rdn| rdn.is_ok())
+    !dn_str.trim().is_empty()
+        && dn_from_str(dn_str)
+            .all(|rdn| rdn.is_ok_and(|atavs| atavs.into_iter().all(|atav| atav.is_ok())))
 }
 
 fn get_attr<'a>(attrs: &'a HashMap<String, Vec<String>>, name: &str) -> Option<&'a [String]> {
