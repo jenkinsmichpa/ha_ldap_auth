@@ -408,7 +408,7 @@ dependencies = [
 
 [[package]]
 name = "ha-ldap-auth"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "clap",
  "ldap3",

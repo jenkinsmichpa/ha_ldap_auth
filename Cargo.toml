@@ -1,6 +1,6 @@
 [package]
 name = "ha-ldap-auth"
-version = "1.0.3"
+version = "1.0.4"
 edition = "2024"
 rust-version = "1.88"
 description = "Performs LDAP searches to provide command line authentication to Home Assistant"
